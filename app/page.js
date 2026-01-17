@@ -45,7 +45,7 @@ const emptyForm = {
   link: "",
 };
 
-const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL || "";
+const ADMIN_EMAIL = "pallesudheshna@gmail.com";
 
 function buildSafeFileName(name) {
   return name.trim().replace(/\s+/g, "-").replace(/[^a-zA-Z0-9_.-]/g, "");
@@ -74,7 +74,7 @@ export default function Home() {
     }, {});
   }, [items]);
 
-  const isAdmin = Boolean(!authLoading && user?.email && user.email === adminEmail);
+  const isAdmin = Boolean(!authLoading && user?.email && user.email === ADMIN_EMAIL);
 
   useEffect(() => {
     let isMounted = true;
