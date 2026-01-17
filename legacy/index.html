@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Physics Department Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-orbit"></div>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">Φ</span>
+        <div>
+          <p class="brand-title">Physics Department Hub</p>
+          <p class="brand-subtitle">Materials, updates, and achievements in one place.</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="#materials">Materials</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#attendance">Attendance</a>
+        <a href="#circulars">Circulars</a>
+        <a href="#events">Events</a>
+        <a href="#achievements">Achievements</a>
+        <button class="ghost" id="loginButton" type="button">Admin Login</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Department of Physics</p>
+          <h1>One portal for every academic touchpoint.</h1>
+          <p class="lead">
+            Keep materials, syllabi, and announcements aligned. Students can view and download
+            documents anytime.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#materials">Browse materials</a>
+            <button class="secondary" id="openAdmin" type="button">Open admin panel</button>
+          </div>
+          <p class="note">
+            Admin actions are local to this browser unless you export updates and replace
+            <code>data.json</code>.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="card-title">Quick stats</p>
+          <div class="stats" id="stats"></div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="section-block" id="materials">
+          <div class="section-head">
+            <h2>Materials</h2>
+            <p>Lecture notes, lab manuals, and reference documents.</p>
+          </div>
+          <div class="cards" data-section="materials"></div>
+        </div>
+
+        <div class="section-block" id="syllabus">
+          <div class="section-head">
+            <h2>Syllabus</h2>
+            <p>Course outlines and term breakdowns.</p>
+          </div>
+          <div class="cards" data-section="syllabus"></div>
+        </div>
+
+        <div class="section-block" id="attendance">
+          <div class="section-head">
+            <h2>Attendance</h2>
+            <p>Attendance sheets and policy updates.</p>
+          </div>
+          <div class="cards" data-section="attendance"></div>
+        </div>
+
+        <div class="section-block" id="circulars">
+          <div class="section-head">
+            <h2>Circulars</h2>
+            <p>Department notices and official circulars.</p>
+          </div>
+          <div class="cards" data-section="circulars"></div>
+        </div>
+
+        <div class="section-block" id="events">
+          <div class="section-head">
+            <h2>Events</h2>
+            <p>Seminars, workshops, and department events.</p>
+          </div>
+          <div class="cards" data-section="events"></div>
+        </div>
+
+        <div class="section-block" id="achievements">
+          <div class="section-head">
+            <h2>Achievements</h2>
+            <p>Highlights, awards, and publications.</p>
+          </div>
+          <div class="cards" data-section="achievements"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="admin-panel" id="adminPanel" aria-hidden="true">
+      <div class="admin-card">
+        <div class="admin-head">
+          <div>
+            <p class="eyebrow">Admin only</p>
+            <h3>Publish updates</h3>
+            <p class="muted">Changes stay in this browser until you export data.</p>
+          </div>
+          <button class="icon" id="closeAdmin" type="button">✕</button>
+        </div>
+
+        <form id="entryForm">
+          <label>
+            Section
+            <select name="section" required>
+              <option value="materials">Materials</option>
+              <option value="syllabus">Syllabus</option>
+              <option value="attendance">Attendance</option>
+              <option value="circulars">Circulars</option>
+              <option value="events">Events</option>
+              <option value="achievements">Achievements</option>
+            </select>
+          </label>
+          <label>
+            Title
+            <input name="title" required placeholder="e.g., Quantum Mechanics Unit 3 Notes" />
+          </label>
+          <label>
+            Description
+            <textarea name="description" rows="3" required placeholder="Short summary"></textarea>
+          </label>
+          <div class="inline">
+            <label>
+              Date
+              <input name="date" type="date" required />
+            </label>
+            <label>
+              Tag
+              <input name="tag" placeholder="PDF, Notice, Seminar" />
+            </label>
+          </div>
+          <label>
+            Document link
+            <input name="link" placeholder="docs/your-file.pdf" />
+          </label>
+          <label>
+            Or attach file
+            <input name="file" type="file" />
+          </label>
+          <button class="primary" type="submit">Add entry</button>
+        </form>
+
+        <div class="admin-actions">
+          <button class="secondary" id="exportData" type="button">Export JSON</button>
+          <button class="ghost" id="resetData" type="button">Reset local changes</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal-card">
+        <div>
+          <p class="eyebrow">Admin access</p>
+          <h3>Enter admin password</h3>
+          <p class="muted">Only you should know this password.</p>
+        </div>
+        <form id="loginForm">
+          <label>
+            Password
+            <input type="password" name="password" required />
+          </label>
+          <button class="primary" type="submit">Unlock admin</button>
+        </form>
+        <button class="ghost" id="closeLogin" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>Physics Department Hub · Built for transparent academic updates.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

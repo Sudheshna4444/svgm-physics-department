@@ -1,0 +1,63 @@
+{
+  "materials": [
+    {
+      "title": "Classical Mechanics Unit 1 Notes",
+      "description": "Newtonian dynamics and conservation laws overview.",
+      "date": "2024-06-12",
+      "tag": "PDF",
+      "link": "docs/classical-mechanics-unit1.pdf"
+    },
+    {
+      "title": "Optics Lab Manual",
+      "description": "Lab experiments for interference and diffraction.",
+      "date": "2024-06-20",
+      "tag": "Manual",
+      "link": "docs/optics-lab-manual.pdf"
+    }
+  ],
+  "syllabus": [
+    {
+      "title": "B.Sc Physics Semester 3",
+      "description": "Course outcomes, unit-wise syllabus, and assessment plan.",
+      "date": "2024-05-30",
+      "tag": "Syllabus",
+      "link": "docs/bs-physics-sem3.pdf"
+    }
+  ],
+  "attendance": [
+    {
+      "title": "Attendance Policy 2024",
+      "description": "Minimum attendance requirements and submission deadlines.",
+      "date": "2024-06-05",
+      "tag": "Policy",
+      "link": "docs/attendance-policy-2024.pdf"
+    }
+  ],
+  "circulars": [
+    {
+      "title": "Department Circular: Lab Safety",
+      "description": "Mandatory safety briefing before lab sessions.",
+      "date": "2024-06-01",
+      "tag": "Notice",
+      "link": "docs/lab-safety-circular.pdf"
+    }
+  ],
+  "events": [
+    {
+      "title": "Guest Lecture: Quantum Frontiers",
+      "description": "Dr. Rao on emerging research in quantum materials.",
+      "date": "2024-07-12",
+      "tag": "Seminar",
+      "link": "docs/quantum-frontiers-invite.pdf"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Student Paper Accepted",
+      "description": "Paper on nanophotonics accepted at ICP 2024.",
+      "date": "2024-06-18",
+      "tag": "Publication",
+      "link": "docs/nanophotonics-icp2024.pdf"
+    }
+  ]
+}
