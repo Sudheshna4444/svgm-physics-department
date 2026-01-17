@@ -57,6 +57,7 @@ export default function Home() {
   const [adminOpen, setAdminOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const [form, setForm] = useState(emptyForm);
   const [file, setFile] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -73,20 +74,22 @@ export default function Home() {
     }, {});
   }, [items]);
 
-  const isAdmin = Boolean(user && user.email && user.email === adminEmail);
+  const isAdmin = Boolean(!authLoading && user?.email && user.email === adminEmail);
 
   useEffect(() => {
     let isMounted = true;
 
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getUser().then(({ data }) => {
       if (isMounted) {
-        setUser(data.session?.user ?? null);
+        setUser(data?.user ?? null);
+        setAuthLoading(false);
       }
     });
 
     const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
       if (isMounted) {
         setUser(session?.user ?? null);
+        setAuthLoading(false);
       }
     });
 
@@ -123,6 +126,9 @@ export default function Home() {
   }
 
   function openAdmin() {
+    if (authLoading) {
+      return;
+    }
     if (!isAdmin) {
       setLoginOpen(true);
       return;
@@ -281,7 +287,11 @@ export default function Home() {
               {section.title}
             </a>
           ))}
-          {isAdmin ? (
+          {authLoading ? (
+            <button className="ghost" type="button" disabled>
+              Checking access...
+            </button>
+          ) : isAdmin ? (
             <>
               <button className="ghost" onClick={openAdmin} type="button">
                 Upload
@@ -311,7 +321,12 @@ export default function Home() {
               <a className="primary" href="#materials">
                 Browse materials
               </a>
-              <button className="secondary" onClick={openAdmin} type="button">
+              <button
+                className="secondary"
+                onClick={openAdmin}
+                type="button"
+                disabled={authLoading}
+              >
                 Open admin panel
               </button>
             </div>
